@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens (CSS custom properties)
+   --------------------------------------------------------------------------- */
+:root {
+  /* Background & surface */
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --foreground: #0f172a;
+  --foreground-muted: #64748b;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #6366f1;
+
+  /* Primary (Indigo) */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-foreground: #ffffff;
+
+  /* Secondary (Slate) */
+  --secondary: #64748b;
+  --secondary-hover: #475569;
+  --secondary-foreground: #ffffff;
+
+  /* Danger */
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-foreground: #ffffff;
+
+  /* Typography & spacing */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --text-base: 1rem;
+  --leading-base: 1.5;
+  --spacing-layout: 1.5rem; /* 24px / p-6 */
+  --spacing-section: 1.5rem; /* gap-6 */
+  --container-max: 80rem; /* max-w-7xl */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --foreground: #f8fafc;
+    --foreground-muted: #94a3b8;
+    --border: #334155;
+    --input: #334155;
+    --ring: #818cf8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --secondary: #64748b;
+    --secondary-hover: #94a3b8;
+    --danger: #ef4444;
+    --danger-hover: #f87171;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Tailwind theme extension
+   --------------------------------------------------------------------------- */
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+
+  /* Font */
+  --font-sans: var(--font-sans);
+
+  /* Default radius: xl */
+  --radius-sm: 0.5rem;
+  --radius-default: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1rem;
+
+  /* Soft shadow presets */
+  --shadow-soft-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-soft-md: 0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  --shadow-soft-lg: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-soft-xl: 0 20px 25px -5px rgb(0 0 0 / 0.06), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+}
+
+/* ---------------------------------------------------------------------------
+   Base styles
+   --------------------------------------------------------------------------- */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
